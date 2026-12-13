@@ -73,7 +73,7 @@ jobs:
           touch contacts.csv
           docker run -d --name contacts-prod -p 5000:5000 -v "$PWD/contacts.csv:/app/contacts.csv" ${{ env.IMAGE_NAME }}
           sleep 3
-
+                              
       - name: Verify application health on port 5000
         run: |
           curl -f http://localhost:5000
